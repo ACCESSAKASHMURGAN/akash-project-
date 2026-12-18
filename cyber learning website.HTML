@@ -1,0 +1,805 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER NEXUS | Cyber Security Academy</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+:root{
+ --bg:#080d18;
+ --panel:#111b2c;
+ --panel2:#17243a;
+ --green:#00f5a0;
+ --blue:#00b8ff;
+ --text:#e7f2ff;
+ --muted:#94a8c3;
+}
+body{
+ background:var(--bg);
+ color:var(--text);
+}
+header{
+ height:70px;
+ background:#0d1626;
+ border-bottom:1px solid #26344b;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 5%;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{
+ font-size:23px;
+ font-weight:bold;
+ color:var(--green);
+ letter-spacing:2px;
+}
+.logo span{color:white}
+nav{
+ display:flex;
+ gap:20px;
+}
+nav a{
+ color:#c4d3e8;
+ text-decoration:none;
+ cursor:pointer;
+ font-size:14px;
+}
+nav a:hover{color:var(--green)}
+.menu{
+ display:none;
+ color:var(--green);
+ font-size:25px;
+ cursor:pointer;
+}
+.container{
+ width:90%;
+ max-width:1250px;
+ margin:auto;
+}
+.hero{
+ padding:75px 0;
+ display:grid;
+ grid-template-columns:1.3fr 1fr;
+ gap:35px;
+ align-items:center;
+}
+.tag{
+ color:var(--green);
+ letter-spacing:3px;
+ font-size:12px;
+ margin-bottom:20px;
+}
+.hero h1{
+ font-size:52px;
+ line-height:1.15;
+ margin-bottom:20px;
+}
+.hero h1 span{color:var(--green)}
+.hero p{
+ color:var(--muted);
+ line-height:1.8;
+ margin-bottom:25px;
+}
+.btn{
+ border:0;
+ background:var(--green);
+ color:#06130e;
+ padding:13px 23px;
+ font-weight:bold;
+ border-radius:6px;
+ cursor:pointer;
+}
+.btn:hover{opacity:.8}
+.outline{
+ background:transparent;
+ border:1px solid var(--green);
+ color:var(--green);
+ margin-left:10px;
+}
+.terminal{
+ background:#050b13;
+ border:1px solid #244057;
+ border-radius:12px;
+ padding:25px;
+ box-shadow:0 0 30px #00f5a020;
+}
+.terminal-head{
+ display:flex;
+ justify-content:space-between;
+ color:var(--green);
+ margin-bottom:25px;
+}
+.terminal p{
+ font-family:monospace;
+ color:#00f5a0;
+ font-size:13px;
+ margin:13px 0;
+}
+.section{
+ padding:55px 0;
+}
+.section-title{
+ font-size:30px;
+ margin-bottom:10px;
+}
+.sub{
+ color:var(--muted);
+ margin-bottom:30px;
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+.stat,.card,.dashboard{
+ background:var(--panel);
+ padding:24px;
+ border:1px solid #24344b;
+ border-radius:10px;
+}
+.stat h2{
+ color:var(--green);
+ font-size:30px;
+ margin-bottom:8px;
+}
+.stat p,.card p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.7;
+}
+.course-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.card{
+ transition:.3s;
+}
+.card:hover{
+ transform:translateY(-5px);
+ border-color:var(--green);
+}
+.icon{
+ font-size:35px;
+ margin-bottom:18px;
+}
+.card h3{margin-bottom:12px}
+.card button{margin-top:20px}
+.progress{
+ background:#26344a;
+ height:8px;
+ border-radius:20px;
+ margin:15px 0;
+ overflow:hidden;
+}
+.progress div{
+ background:var(--green);
+ height:100%;
+ width:0%;
+ transition:.5s;
+}
+.dashboard-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:20px;
+}
+.module{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #27364c;
+ padding:16px 0;
+}
+.module small{color:var(--muted)}
+.quiz-box{
+ max-width:750px;
+ background:var(--panel);
+ border:1px solid #283c54;
+ padding:30px;
+ border-radius:12px;
+}
+.answers{
+ display:grid;
+ gap:12px;
+ margin-top:25px;
+}
+.answers button{
+ background:var(--panel2);
+ color:white;
+ border:1px solid #34445d;
+ padding:15px;
+ border-radius:6px;
+ text-align:left;
+ cursor:pointer;
+}
+.answers button:hover{
+ border-color:var(--green);
+}
+.feedback{
+ margin-top:20px;
+ color:var(--green);
+}
+.lab{
+ background:#050b13;
+ padding:25px;
+ border-radius:10px;
+ border:1px solid #263b51;
+}
+.lab input{
+ width:100%;
+ background:#111b2c;
+ color:white;
+ padding:14px;
+ border:1px solid #40516a;
+ border-radius:5px;
+ margin:15px 0;
+}
+#labOutput{
+ color:var(--green);
+ font-family:monospace;
+ white-space:pre-wrap;
+ line-height:1.8;
+}
+footer{
+ background:#0d1626;
+ padding:35px;
+ text-align:center;
+ color:var(--muted);
+ margin-top:50px;
+}
+footer span{color:var(--green)}
+.hidden{display:none}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr}
+ .course-grid{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ nav{
+ display:none;
+ position:absolute;
+ top:70px;
+ left:0;
+ width:100%;
+ background:#111b2c;
+ flex-direction:column;
+ padding:25px;
+ }
+ nav.show{display:flex}
+ .menu{display:block}
+ .hero h1{font-size:38px}
+ .course-grid,.dashboard-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr 1fr}
+ .container{width:92%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">CYBER<span>NEXUS</span></div>
+ <nav id="nav">
+  <a onclick="go('home')">Home</a>
+  <a onclick="go('courses')">Courses</a>
+  <a onclick="go('dashboard')">Dashboard</a>
+  <a onclick="go('quiz')">Quiz</a>
+  <a onclick="go('lab')">Practice Lab</a>
+ </nav>
+ <div class="menu" onclick="toggleMenu()">☰</div>
+</header>
+
+<main id="home" class="container">
+
+<section class="hero">
+ <div>
+  <div class="tag">WELCOME TO THE CYBER WORLD</div>
+  <h1>LEARN CYBER<br><span>SECURITY.</span><br>BUILD YOUR FUTURE.</h1>
+  <p>
+   Master cybersecurity, ethical hacking concepts,
+   network security and digital protection.
+   Start your journey towards becoming a cybersecurity professional.
+  </p>
+  <button class="btn" onclick="go('courses')">Explore Courses →</button>
+  <button class="btn outline" onclick="go('dashboard')">My Dashboard</button>
+ </div>
+
+ <div class="terminal">
+  <div class="terminal-head">
+   <b>CYBER TERMINAL</b>
+   <span>● LIVE DEMO</span>
+  </div>
+  <p>> Initializing Cyber Nexus...</p>
+  <p>> Loading learning modules...</p>
+  <p>> Security fundamentals: READY</p>
+  <p>> Network concepts: READY</p>
+  <p>> Learning environment: ACTIVE</p>
+  <p>> Welcome, Cyber Learner!</p>
+ </div>
+</section>
+
+<section class="section">
+ <h2 class="section-title">Your Learning Statistics</h2>
+ <p class="sub">Track your cybersecurity learning journey.</p>
+ <div class="stats">
+  <div class="stat">
+   <h2 id="completed">0</h2>
+   <p>Completed Modules</p>
+  </div>
+  <div class="stat">
+   <h2 id="xp">0</h2>
+   <p>Experience Points</p>
+  </div>
+  <div class="stat">
+   <h2 id="score">0</h2>
+   <p>Quiz Correct Answers</p>
+  </div>
+  <div class="stat">
+   <h2 id="level">1</h2>
+   <p>Current Level</p>
+  </div>
+ </div>
+</section>
+</main>
+
+<section id="courses" class="section container hidden">
+ <h2 class="section-title">Cyber Security Courses</h2>
+ <p class="sub">Learn from beginner to advanced concepts.</p>
+
+ <div class="course-grid" id="courseGrid"></div>
+</section>
+
+<section id="dashboard" class="section container hidden">
+ <h2 class="section-title">My Dashboard</h2>
+ <p class="sub">Your personal learning progress.</p>
+
+ <div class="dashboard-grid">
+  <div class="dashboard">
+   <h3>Overall Progress</h3>
+   <h2 id="percent" style="color:var(--green);margin-top:20px">0%</h2>
+   <div class="progress"><div id="bar"></div></div>
+   <p style="color:var(--muted)">Complete learning modules to increase progress.</p>
+  </div>
+
+  <div class="dashboard">
+   <h3>Achievements</h3>
+   <div class="module">
+    <span>🎯 First Steps</span>
+    <small id="firstBadge">Locked</small>
+   </div>
+   <div class="module">
+    <span>🛡️ Security Student</span>
+    <small id="securityBadge">Locked</small>
+   </div>
+   <div class="module">
+    <span>🏆 Cyber Champion</span>
+    <small id="champBadge">Locked</small>
+   </div>
+  </div>
+ </div>
+
+ <div class="dashboard" style="margin-top:20px">
+  <h3>Module Completion</h3>
+  <div id="moduleProgress"></div>
+ </div>
+</section>
+
+<section id="quiz" class="section container hidden">
+ <h2 class="section-title">Cyber Security Quiz</h2>
+ <p class="sub">Test your cybersecurity knowledge.</p>
+
+ <div class="quiz-box">
+  <p id="questionNumber" style="color:var(--green)">Question 1</p>
+  <h3 id="question" style="margin-top:20px">Loading...</h3>
+  <div class="answers" id="answers"></div>
+  <p class="feedback" id="feedback"></p>
+  <button class="btn" id="nextBtn" onclick="nextQuestion()" style="margin-top:20px" disabled>Next Question →</button>
+  <p style="margin-top:20px;color:var(--muted)" id="quizResult"></p>
+ </div>
+</section>
+
+<section id="lab" class="section container hidden">
+ <h2 class="section-title">Interactive Practice Lab</h2>
+ <p class="sub">Practice safe cybersecurity concepts in a simulated environment.</p>
+
+ <div class="lab">
+  <p style="color:var(--green)">CYBER NEXUS SIMULATED CONSOLE</p>
+  <p style="color:var(--muted);margin-top:12px">
+   Try: help, about, security, password, clear
+  </p>
+  <input id="command" placeholder="Enter a learning command..." onkeydown="if(event.key==='Enter')runCommand()">
+  <button class="btn" onclick="runCommand()">Execute</button>
+  <button class="btn outline" onclick="clearTerminal()">Clear</button>
+  <div id="labOutput" style="margin-top:25px">
+   Welcome to the safe learning console.
+  </div>
+ </div>
+
+ <p style="color:var(--muted);margin-top:15px;font-size:13px">
+  Note: This is a simulated educational console, not a real operating-system terminal.
+ </p>
+</section>
+
+<section class="section container">
+ <h2 class="section-title">Why Learn Cyber Security?</h2>
+ <p class="sub">Build skills that help protect the digital world.</p>
+ <div class="course-grid">
+  <div class="card">
+   <div class="icon">🔐</div>
+   <h3>Digital Protection</h3>
+   <p>Understand how to protect accounts, information and devices.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🌐</div>
+   <h3>Network Knowledge</h3>
+   <p>Understand internet protocols and secure network communication.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🧠</div>
+   <h3>Problem Solving</h3>
+   <p>Develop analytical thinking and security awareness.</p>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <h2>CYBER<span>NEXUS</span></h2>
+ <p style="margin-top:12px">Learn • Practice • Protect</p>
+ <p style="margin-top:15px;font-size:12px">
+  Educational platform | Practice only on authorized systems.
+ </p>
+ <p style="margin-top:10px">© 2026 Cyber Nexus Academy</p>
+</footer>
+
+<script>
+
+// DATA
+const courses=[
+ {
+  icon:"🔐",
+  name:"Cyber Security Fundamentals",
+  desc:"Learn security principles, CIA triad, threats and protection.",
+  lessons:[
+   "What is Cyber Security?",
+   "CIA Triad",
+   "Common Cyber Threats",
+   "Security Best Practices"
+  ]
+ },
+ {
+  icon:"🌐",
+  name:"Networking Fundamentals",
+  desc:"Understand IP addresses, DNS, HTTP, HTTPS and network basics.",
+  lessons:[
+   "Introduction to Networks",
+   "IP Address Basics",
+   "DNS and HTTP",
+   "Secure Communication"
+  ]
+ },
+ {
+  icon:"🛡️",
+  name:"Ethical Hacking Concepts",
+  desc:"Learn authorized security testing principles and responsible disclosure.",
+  lessons:[
+   "Ethical Hacking Introduction",
+   "Authorization and Scope",
+   "Security Assessment Basics",
+   "Responsible Disclosure"
+  ]
+ },
+ {
+  icon:"💻",
+  name:"Linux Fundamentals",
+  desc:"Understand Linux operating systems and basic administration.",
+  lessons:[
+   "Linux Introduction",
+   "Files and Directories",
+   "Users and Permissions",
+   "System Security"
+  ]
+ },
+ {
+  icon:"🔑",
+  name:"Password Security",
+  desc:"Learn password safety, hashing, MFA and account protection.",
+  lessons:[
+   "Password Security",
+   "Hashing Concepts",
+   "Multi Factor Authentication",
+   "Account Protection"
+  ]
+ },
+ {
+  icon:"🚨",
+  name:"Threat Awareness",
+  desc:"Understand phishing, malware, social engineering and prevention.",
+  lessons:[
+   "Phishing Awareness",
+   "Malware Concepts",
+   "Social Engineering",
+   "Incident Response"
+  ]
+ }
+];
+
+// STORAGE
+let completed=JSON.parse(
+ localStorage.getItem("completedModules")||"[]"
+);
+let xp=Number(localStorage.getItem("xp")||0);
+let correct=Number(localStorage.getItem("correct")||0);
+
+function save(){
+ localStorage.setItem("completedModules",JSON.stringify(completed));
+ localStorage.setItem("xp",xp);
+ localStorage.setItem("correct",correct);
+ updateStats();
+}
+
+function updateStats(){
+ document.getElementById("completed").innerText=completed.length;
+ document.getElementById("xp").innerText=xp;
+ document.getElementById("score").innerText=correct;
+ document.getElementById("level").innerText=Math.floor(xp/100)+1;
+
+ let total=courses.reduce((a,c)=>a+c.lessons.length,0);
+ let percent=Math.round(completed.length/total*100);
+
+ document.getElementById("percent").innerText=percent+"%";
+ document.getElementById("bar").style.width=percent+"%";
+
+ document.getElementById("firstBadge").innerText=
+ completed.length>=1?"Unlocked":"Locked";
+
+ document.getElementById("securityBadge").innerText=
+ completed.length>=5?"Unlocked":"Locked";
+
+ document.getElementById("champBadge").innerText=
+ completed.length>=15?"Unlocked":"Locked";
+
+ document.getElementById("moduleProgress").innerHTML=
+ courses.map((c,i)=>{
+ let done=c.lessons.filter((l,j)=>completed.includes(i+"-"+j)).length;
+ return `<div class="module">
+ <span>${c.name}</span>
+ <small>${done}/${c.lessons.length}</small>
+ </div>`;
+ }).join("");
+}
+
+// NAVIGATION
+function go(id){
+ document.querySelectorAll("main,section[id]").forEach(el=>{
+ if(el.id!=="")el.classList.add("hidden");
+ });
+
+ document.getElementById(id).classList.remove("hidden");
+ document.getElementById("nav").classList.remove("show");
+ window.scrollTo(0,0);
+}
+
+function toggleMenu(){
+ document.getElementById("nav").classList.toggle("show");
+}
+
+// COURSE DISPLAY
+function renderCourses(){
+ document.getElementById("courseGrid").innerHTML=
+ courses.map((c,i)=>`
+ <div class="card">
+  <div class="icon">${c.icon}</div>
+  <h3>${c.name}</h3>
+  <p>${c.desc}</p>
+  <div class="progress">
+   <div style="width:${c.lessons.filter((l,j)=>completed.includes(i+"-"+j)).length/c.lessons.length*100}%"></div>
+  </div>
+  <button class="btn" onclick="openCourse(${i})">Start Learning →</button>
+ </div>
+ `).join("");
+}
+
+function openCourse(i){
+ const c=courses[i];
+
+ let lessonHTML=c.lessons.map((lesson,j)=>{
+ let done=completed.includes(i+"-"+j);
+ return `
+ <div class="module">
+  <div>
+   <b>${j+1}. ${lesson}</b><br>
+   <small>${done?"Completed":"Learning module"}</small>
+  </div>
+  <button class="btn" onclick="completeLesson(${i},${j})"
+  ${done?"disabled":""}>
+  ${done?"✓ Done":"Complete"}
+  </button>
+ </div>`;
+ }).join("");
+
+ document.getElementById("courseGrid").innerHTML=`
+ <div class="card" style="grid-column:1/-1">
+  <h2>${c.icon} ${c.name}</h2>
+  <p style="margin-top:15px">${c.desc}</p>
+  <div style="margin-top:20px">${lessonHTML}</div>
+  <button class="btn outline" onclick="renderCourses()" style="margin-top:20px">
+   ← Back to Courses
+  </button>
+ </div>`;
+}
+
+function completeLesson(i,j){
+ let key=i+"-"+j;
+ if(!completed.includes(key)){
+  completed.push(key);
+  xp+=20;
+  save();
+  renderCourses();
+ }
+}
+
+// QUIZ
+const questions=[
+ {
+  q:"What does CIA stand for in Cyber Security?",
+  a:["Central Internet Access","Confidentiality, Integrity, Availability","Computer Information Access","Cyber Internet Authority"],
+  correct:1,
+  explain:"CIA represents Confidentiality, Integrity and Availability."
+ },
+ {
+  q:"Which protocol provides encrypted web communication?",
+  a:["HTTP","FTP","HTTPS","Telnet"],
+  correct:2,
+  explain:"HTTPS uses encryption to protect web communication."
+ },
+ {
+  q:"What is phishing?",
+  a:["A computer game","A fraudulent attempt to steal information","A backup method","A programming language"],
+  correct:1,
+  explain:"Phishing uses deceptive messages to obtain sensitive information."
+ },
+ {
+  q:"What is MFA?",
+  a:["Multiple File Access","Multi-Factor Authentication","Main Firewall Application","Manual File Authorization"],
+  correct:1,
+  explain:"MFA uses multiple verification factors."
+ },
+ {
+  q:"What is a firewall?",
+  a:["A security control for network traffic","A text editor","A web browser","A programming language"],
+  correct:0,
+  explain:"A firewall monitors and controls network traffic."
+ },
+ {
+  q:"What is encryption?",
+  a:["Deleting files","Converting information into protected form","Installing software","Formatting a computer"],
+  correct:1,
+  explain:"Encryption protects information by transforming readable data."
+ },
+ {
+  q:"What is responsible disclosure?",
+  a:["Publishing private data","Reporting vulnerabilities responsibly","Sharing passwords","Ignoring security issues"],
+  correct:1,
+  explain:"Responsible disclosure informs affected parties appropriately."
+ }
+];
+
+let qIndex=0;
+let selected=false;
+
+function loadQuestion(){
+ selected=false;
+ let q=questions[qIndex];
+
+ document.getElementById("questionNumber").innerText=
+ "Question "+(qIndex+1)+" / "+questions.length;
+
+ document.getElementById("question").innerText=q.q;
+ document.getElementById("feedback").innerText="";
+ document.getElementById("nextBtn").disabled=true;
+
+ document.getElementById("answers").innerHTML=
+ q.a.map((a,i)=>`
+ <button onclick="checkAnswer(${i})">${a}</button>
+ `).join("");
+}
+
+function checkAnswer(i){
+ if(selected)return;
+ selected=true;
+
+ let q=questions[qIndex];
+ let buttons=document.querySelectorAll(".answers button");
+
+ if(i===q.correct){
+  correct++;
+  xp+=10;
+  document.getElementById("feedback").innerText=
+  "✓ Correct! "+q.explain;
+ }else{
+  document.getElementById("feedback").innerText=
+  "✗ Incorrect. "+q.explain;
+ }
+
+ buttons.forEach((b,index)=>{
+ b.disabled=true;
+ if(index===q.correct){
+  b.style.borderColor="#00f5a0";
+ }
+ });
+
+ save();
+ document.getElementById("nextBtn").disabled=false;
+}
+
+function nextQuestion(){
+ qIndex++;
+
+ if(qIndex>=questions.length){
+  document.getElementById("question").innerText=
+  "Quiz Completed! 🎉";
+
+  document.getElementById("answers").innerHTML="";
+  document.getElementById("feedback").innerText=
+  "Your quiz session is complete.";
+
+  document.getElementById("nextBtn").style.display="none";
+  document.getElementById("quizResult").innerText=
+  "Correct answers earned in this session: "+questions.length+
+  " questions attempted.";
+
+  return;
+ }
+
+ loadQuestion();
+}
+
+// SIMULATED LEARNING CONSOLE
+function runCommand(){
+ let input=document.getElementById("command");
+ let cmd=input.value.trim().toLowerCase();
+ let output=document.getElementById("labOutput");
+
+ let responses={
+  "help":"Available commands:\nhelp\nabout\nsecurity\npassword\nclear",
+  "about":"CYBER NEXUS EDUCATIONAL CONSOLE\nVersion 1.0\nSafe simulated learning environment.",
+  "security":"Security principles:\n1. Use MFA\n2. Update software\n3. Protect sensitive information\n4. Use trusted networks",
+  "password":"Password safety tips:\n1. Use unique passwords\n2. Use a password manager\n3. Enable MFA\n4. Never share OTPs"
+ };
+
+ if(cmd==="clear"){
+  output.innerText="";
+ }else if(responses[cmd]){
+  output.innerText+="\n\n> "+cmd+"\n"+responses[cmd];
+ }else{
+  output.innerText+="\n\n> "+cmd+
+  "\nUnknown learning command. Type help to see available commands.";
+ }
+
+ input.value="";
+}
+
+function clearTerminal(){
+ document.getElementById("labOutput").innerText=
+ "Console cleared. Type help to continue.";
+}
+
+// INITIALIZE
+renderCourses();
+updateStats();
+loadQuestion();
+
+</script>
+</body>
+</html>
